@@ -15,6 +15,7 @@ library(ggtext)
 library(ggrepel)
 library(patchwork)
 library(PCAtest)
+library(ggpattern)
 
 # source hypervolume overlap functions, contains the bulk of code I used to construct the hypervolume tests and some
 # long plotting...

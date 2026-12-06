@@ -134,12 +134,12 @@ save_as_image(tbl, path = "./outputs/figures/Phenological_Niche_Overlap_Table.pn
 ### Create time-series shifts overtime plot
 
 # load all the cell counts from annual_synchrony outs
-psoro_spi_sympatry_cell_counts <- readRDS("/blue/guralnick/millerjared/phenohypervol/outputs/rds-objects/psoro-spi-sympatry-cell-counts.rds")
-psoro_emo_sympatry_cell_counts <- readRDS("/blue/guralnick/millerjared/phenohypervol/outputs/rds-objects/psoro-emo-sympatry-cell-counts.rds")
-psoro_arb_sympatry_cell_counts <- readRDS("/blue/guralnick/millerjared/phenohypervol/outputs/rds-objects/psoro-arb-sympatry-cell-counts.rds")
-psoro_fre_sympatry_cell_counts <- readRDS("/blue/guralnick/millerjared/phenohypervol/outputs/rds-objects/psoro-fre-sympatry-cell-counts.rds")
-psoro_pol_sympatry_cell_counts <- readRDS("/blue/guralnick/millerjared/phenohypervol/outputs/rds-objects/psoro-pol-sympatry-cell-counts.rds")
-psoro_sch_sympatry_cell_counts <- readRDS("/blue/guralnick/millerjared/phenohypervol/outputs/rds-objects/psoro-sch-sympatry-cell-counts.rds")
+psoro_spi_sympatry_cell_counts <- readRDS("./outputs/rds-objects/psoro-spi-sympatry-cell-counts.rds")
+psoro_emo_sympatry_cell_counts <- readRDS("./outputs/rds-objects/psoro-emo-sympatry-cell-counts.rds")
+psoro_arb_sympatry_cell_counts <- readRDS("./outputs/rds-objects/psoro-arb-sympatry-cell-counts.rds")
+psoro_fre_sympatry_cell_counts <- readRDS("./outputs/rds-objects/psoro-fre-sympatry-cell-counts.rds")
+psoro_pol_sympatry_cell_counts <- readRDS("./outputs/rds-objects/psoro-pol-sympatry-cell-counts.rds")
+psoro_sch_sympatry_cell_counts <- readRDS("./outputs/rds-objects/psoro-sch-sympatry-cell-counts.rds")
 
 # add sp. pair labels
 psoro_spi_sympatry_cell_counts <- psoro_spi_sympatry_cell_counts |> mutate(plant = "P. spinosum")
@@ -200,7 +200,7 @@ sympatry_plot <- ggplot(psoro_sympatry_cell_counts,
 sympatry_plot
 
 ggsave(
-  "/blue/guralnick/millerjared/phenohypervol/outputs/figures/psoros-sympatry-cell-counts.png",
+  "./outputs/figures/psoros-sympatry-cell-counts.png",
   plot   = sympatry_plot,
   width  = 12,
   height = 7,

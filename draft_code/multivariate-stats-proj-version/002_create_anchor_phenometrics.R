@@ -15,11 +15,13 @@ library(ggplot2)
 library(patchwork)
 library(parallel)
 library(doParallel)
-library(twosamples)
 library(factoextra)
 library(pvclust)
 library(cluster)
 library(vegan)
+library(phenesse)
+library(gridExtra)
+library(grid)
 
 ## Step 1) Clean the bee data for proper phenometric calculation (refer to Belitz et al. 2023 for details)
 # Load bee data
@@ -120,9 +122,10 @@ custom <- function(x){
   as.dist(res)
 }
 boot3<-pvclust(t(year_summary_scaled ), method.hclust="average",method.dist=custom,iseed=22, nboot=1000)
+png("./outputs/figures/candidate-year-pahc.png")
 plot(boot3)
 pvrect(boot3, alpha=0.95, pv="au")
-
+dev.off()
 # Use Polythetic Divisive Hierarchical Clustering (PDHC)
 
 diTree <- diana(dist_obj)
@@ -148,4 +151,86 @@ median_est <- median_est %>%
   rename(median_doy = mean) %>% ungroup()
 
 saveRDS(median_est, "./outputs/rds-objects/a_holo_range_phenometric_median_estimates.rds")
+
+
+# make a table fig for each summary
+median_est_table <- median_est
+names(median_est_table)[names(median_est_table) == "median_doy"] <- "Day Of Year"
+
+table_grob <- tableGrob(
+  median_est_table,
+  rows = NULL,
+  theme = ttheme_minimal(
+    core = list(
+      fg_params = list(hjust = 0.5, x = 0.5, fontsize = 12),
+      bg_params = list(fill = "white", col = NA)
+    ),
+    colhead = list(
+      fg_params = list(fontface = "bold", hjust = 0.5, x = 0.5, fontsize = 12),
+      bg_params = list(fill = "grey90", col = NA)
+    )
+  )
+)
+
+title_grob <- textGrob(
+  "Annual 50th Percentile Estimate of Bee Activity",
+  gp = gpar(fontsize = 16, fontface = "bold")
+)
+
+png(
+  filename = "./outputs/figures/annual_bee_activity_median_est.png",
+  width = 1800,
+  height = 700,
+  res = 200
+)
+
+grid.arrange(
+  title_grob,
+  table_grob,
+  ncol = 1,
+  heights = c(0.15, 0.85)
+)
+
+dev.off()
+
+pahc_table <- dendrogramTable
+names(pahc_table )[names(pahc_table ) == "cophCor"] <- "Cophetic Correlation"
+names(pahc_table )[names(pahc_table ) == "agc"] <- "Agglomerative Correlation"
+
+table_grob <- tableGrob(
+  pahc_table,
+  rows = NULL,
+  theme = ttheme_minimal(
+    core = list(
+      fg_params = list(hjust = 0.5, x = 0.5, fontsize = 12),
+      bg_params = list(fill = "white", col = NA)
+    ),
+    colhead = list(
+      fg_params = list(fontface = "bold", hjust = 0.5, x = 0.5, fontsize = 12),
+      bg_params = list(fill = "grey90", col = NA)
+    )
+  )
+)
+
+title_grob <- textGrob(
+  "Polythetic Agglomerative Hierarchical Clustering Summary",
+  gp = gpar(fontsize = 16, fontface = "bold")
+)
+
+png(
+  filename = "./outputs/figures/PAHC_summary.png",
+  width = 1800,
+  height = 700,
+  res = 200
+)
+
+grid.arrange(
+  title_grob,
+  table_grob,
+  ncol = 1,
+  heights = c(0.15, 0.85)
+)
+
+dev.off()
+
 
