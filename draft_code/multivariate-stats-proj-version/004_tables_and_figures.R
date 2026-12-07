@@ -86,10 +86,16 @@ border_v <- officer::fp_border(color = "gray50", width = 0.75)
 
 # build flextable
 tbl <- flextable(df) |>
+  fontsize(size = 12, part = "body") |>
+  fontsize(size = 12, part = "header") |>
+  line_spacing(space = 1.4, part = "body") |>
+  line_spacing(space = 1.4, part = "header") |>
+  padding(padding.top = 6, padding.bottom = 6, part = "body") |>
+  padding(padding.top = 6, padding.bottom = 6, part = "header") |>
   set_header_labels(
     species      = "Species Comparison",
-    sorensen     = "S\u00f8rensen",       # weird way of putting hash through o
-    p_value = "Niche Differentiation p-value",
+    sorensen     = "S\u00f8rensen",
+    p_value      = "Niche Differentiation p-value",
     bee_unique   = "Bee Unique",
     plant_unique = "Plant Unique",
     bee_volume   = "Bee Total",
@@ -97,35 +103,28 @@ tbl <- flextable(df) |>
     intersection = "Intersection",
     centroid     = "Distance"
   ) |>
-  # spanner (header row labels and col widths)
   add_header_row(
-    values = c("", "Niche Similarity", "Niche Dissimilarity", "Volumes", "Centroid Distance"),
-    colwidths = c(1, 1, 3, 3, 1)
+    values     = c("", "Niche Similarity", "Niche Dissimilarity", "Volumes", "Centroid Distance"),
+    colwidths  = c(1, 1, 3, 3, 1)
   ) |>
-  # create formatting for table
   bold(part = "header") |>
   italic(j = 1, part = "body") |>
   align(align = "center", part = "all") |>
   align(j = 1, align = "left", part = "all") |>
-  # give border requires
   border_remove() |>
   hline_top(part = "header", border = officer::fp_border(width = 1.5)) |>
   hline(i = 1, part = "header", border = officer::fp_border(width = 0.75)) |>
   hline_bottom(part = "header", border = officer::fp_border(width = 0.75)) |>
   hline_bottom(part = "body",   border = officer::fp_border(width = 1.5)) |>
-  # add dividers
   vline(j = c(1, 2, 5, 8), border = border_v, part = "body") |>
-  vline(j = c(1, 2, 5, 8), border = border_v, part = "header", i = 2) |>  # column label row only
-  vline(j = c(1,2,5,8),        border = border_v, part = "header", i = 1) |>  # spanner row — only unmerged cols
-  # col widths (autofit since that was what the example had)
+  vline(j = c(1, 2, 5, 8), border = border_v, part = "header", i = 2) |>
+  vline(j = c(1, 2, 5, 8), border = border_v, part = "header", i = 1) |>
   autofit() |>
-  # add some info to explain
   add_footer_lines("Values shown as observed [95% CI]. Significance: *** p < 0.001, ** p < 0.01, * p < 0.05, ns = not significant.") |>
   italic(part = "footer") |>
   fontsize(part = "footer", size = 8) |>
   set_caption("Phenological Niche Overlap Analysis")
 
-# Save png, make sure webshot is FALSE because cluster doesnt have chrome
 save_as_image(tbl, path = "./outputs/figures/Phenological_Niche_Overlap_Table.png",
               res = 300, webshot = FALSE)
 ################################################################################
